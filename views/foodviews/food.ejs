@@ -1,0 +1,65 @@
+<%- include('../partials/header') %>
+
+    <div class="container">
+        <div class="py-3">
+            <h2>
+                <%= title %>
+            </h2>
+
+            <div class="table-responsive">
+                <table class="table">
+                    <% if (food.length> 0) { %>
+                        <thead>
+                            <tr>
+                                <th scope="col">ID</th>
+                                <th scope="col">Image</th>
+                                <th scope="col">Name</th>
+                                <th scope="col">Description</th>
+                                <th scope="col">Type</th>
+                                <th scope="col">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <% food.forEach(function(item) { %>
+                                <tr>
+                                    <td>
+                                        <%= item.id %>
+                                    </td>
+                                    <td>
+                                        <% if (item.image) { %>
+                                            <img src="/images/<%= item.image %>" alt="<%= item.name %>"
+                                                style="max-width:80px;">
+                                            <% } else { %>
+                                                -
+                                                <% } %>
+                                    </td>
+                                    <td>
+                                        <%= item.name %>
+                                    </td>
+                                    <td>
+                                        <%= item.des %>
+                                    </td>
+                                    <td>
+                                        <%= item.type_id %>
+                                    </td>
+                                    <td>
+                                        <a href="<%= item.idfood %>" class="btn btn-sm btn-success">Edit</a>
+                                        <a href="<%= item.idfood %>" onclick="return confirm('delete this list?');"
+                                            class="btn btn-sm btn-danger">Delete</a>
+                                    </td>
+                                </tr>
+                                <% }); %>
+                        </tbody>
+                        <% } else { %>
+                            <tr>
+                                <td colspan="6" class="text-center">
+                                    No food found. go <a href="">here</a> to add food.
+                                </td>
+                            </tr>
+                            <% } %>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <%- include('../partials/footer') %>
